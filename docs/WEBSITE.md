@@ -1,0 +1,62 @@
+# What the website must do
+
+| Page         | Passes when                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------------- |
+| Home         | It says what the app does, claims only what is in "What we may say", and links to the other pages |
+| Support      | It shows the contact email and answers the common questions                                       |
+| Sign-up page | It follows "Sign-up list" below                                                                   |
+| Legal pages  | `/privacy` and `/delete-account` lead to the app's own pages                                      |
+
+Every page meets WCAG 2.2 level AA, doesn't scroll sideways at 360 px, and has no cookies or tracking. The only exception is reCAPTCHA on the sign-up page. The security headers in `firebase.json` stay.
+
+## What we may say
+
+Claim nothing about the app that isn't here. Ask the owner before adding a claim.
+
+- An expense tracker for Android, in testing and not on Google Play yet. An iPhone version is a plan, not a promise.
+- Bank accounts and credit cards, with balances and card dues. A pie chart by category, for a day, a month, a quarter or your own dates.
+- Ready-made categories, and own ones with a name, icon and colour. Search, and copying entries as CSV. Seven themes.
+- Sign-in with Google.
+- It never connects to a bank, moves money, or asks for a bank password, UPI PIN, OTP or full card number. No ads, and no selling data.
+
+The app name is temporary. The launch is in India only. The publisher is "Make Life Easy Studios". Don't publish a person's name.
+
+## Look
+
+The app's own Purple theme. The colours, sizes and corners are at the top of `src/style.css`. Fonts are Fraunces for headings and Figtree for the rest, served from our own site. Pictures of the app come from the owner, with made-up data.
+
+## Sign-up list
+
+People leave an email address to hear about the launch. These are real people's details, so:
+
+- Ask only for the email address, and whether they would like to test the app.
+- Show the purpose beside the form, link to the privacy policy, and use a consent box that starts empty.
+- Use the list only for launch news and test invitations. Every email says how to be removed, because addresses aren't verified.
+- It is deleted 90 days after launch. Remove anyone who asks, every copy.
+- Only the owner reads the list. Never copy an address anywhere.
+
+It is protected in this order:
+
+1. **The switch:** nothing is saved unless `open` is `true` in the database. Only the owner can set it, and it works at once.
+2. **App Check:** Google refuses a request that doesn't carry a token from our page.
+3. **The gate:** one request adds one sign-up, one every 2 seconds, and none after 1,000 until the owner deletes `gate`. The form tries up to 4 times.
+4. **Add only:** nobody can read, change or delete anything. Fixed fields, a random ID, and an address that can't be a formula in a spreadsheet.
+
+Each sign-up, `signups/{id}`: `email` (lowercase, 6 to 254 characters), `test` (true or false), `consent` (always true) and `at` (server time). The same address can be there twice.
+
+What is left: a person with a real token can use every turn or fill the list to 1,000, and a script can use up the free monthly limits. The form then stops for others. The answer is to set `open` to `false`.
+
+## Who can do what
+
+| Person                            | GitHub                            | Firebase, website project                                                                                  |
+| --------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Owner                             | Owner                             | Owner. The only one who reads the sign-up list                                                             |
+| Team member                       | Write: branches and pull requests | None. The preview runs on their own computer                                                               |
+| Publisher, if the owner names one | Write                             | Firebase Hosting Admin and API Keys Viewer. Not Editor, and nothing for the Realtime Database or App Check |
+
+A publisher can put any page online without a review, so name one only when it is needed. Everyone uses their own account with two-step sign-in. Remove access on the day someone leaves.
+
+## Releases
+
+| Date | Published by | Commit in `main` | Checked |
+| ---- | ------------ | ---------------- | ------- |

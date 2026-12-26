@@ -1,0 +1,469 @@
+/* Colours are the app's Purple theme. See docs/WEBSITE.md, "Look". */
+:root {
+  --background: #17131f;
+  --card: #221d2d;
+  --field: #2e2739;
+  --border: #352e43;
+  --text: #f5f2fa;
+  --muted: #a69fb6;
+  --accent-start: #7d5fc4;
+  --accent-light: #9b7cf0;
+  --danger: #f0605a;
+  --nav-border: #3a3249;
+  --gradient: linear-gradient(120deg, #7d5fc4 0%, #8a55e6 60%, #9147f0 100%);
+  color-scheme: dark;
+}
+@font-face {
+  font-family: Figtree;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Figtree_400Regular.ttf) format('truetype');
+}
+@font-face {
+  font-family: Figtree;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/Figtree_600SemiBold.ttf) format('truetype');
+}
+@font-face {
+  font-family: Figtree;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/Figtree_700Bold.ttf) format('truetype');
+}
+@font-face {
+  font-family: Fraunces;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/Fraunces_500Medium.ttf) format('truetype');
+}
+/* Local stand-ins sized like the real fonts, so text doesn't jump when those arrive. */
+@font-face {
+  font-family: 'Figtree stand-in';
+  src: local('Roboto'), local('Arial'), local('Liberation Sans');
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces stand-in';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 117%;
+  ascent-override: 84%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font:
+    400 1.0625rem/1.6 Figtree,
+    'Figtree stand-in',
+    system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+.wrap {
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+h1,
+h2,
+h3 {
+  font-family: Fraunces, 'Fraunces stand-in', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 2.25rem;
+  margin: 24px 4px 16px;
+}
+h2 {
+  font-size: 1.3125rem;
+  margin: 0 0 12px;
+}
+h3 {
+  font-size: 1.125rem;
+  margin: 20px 0 4px;
+}
+p,
+ul,
+ol {
+  margin: 0 0 12px;
+}
+ul,
+ol {
+  padding-left: 20px;
+}
+li {
+  margin-bottom: 8px;
+}
+li::marker {
+  color: var(--accent-light);
+}
+a {
+  color: var(--accent-light);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 8px;
+  z-index: 1;
+  background: var(--field);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 16px;
+}
+
+header.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+header nav a {
+  flex: 1;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 24px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+header nav a {
+  background: var(--card);
+  border: 1px solid var(--nav-border);
+}
+header nav a[aria-current] {
+  background: var(--accent-start);
+  border-color: var(--accent-start);
+  color: #fff;
+}
+footer.wrap {
+  margin-top: 32px;
+  padding-top: 16px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+footer nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+footer nav a {
+  justify-content: flex-start;
+  padding: 0 4px;
+  text-align: left;
+  white-space: normal;
+}
+footer nav a[aria-current] {
+  text-decoration: underline;
+}
+footer p {
+  margin: 8px 0 0;
+}
+footer p a {
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px;
+}
+
+.intro {
+  padding: 0 4px;
+}
+.card {
+  background: var(--card);
+  border-radius: 26px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent-start);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Home */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin: 16px 0 14px;
+  padding: 24px 22px;
+  border-radius: 26px;
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 14px 30px -20px #8a55e6;
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.5rem, 11vw, 3.75rem);
+  line-height: 1.08;
+}
+.hero a {
+  color: #fff;
+}
+.hero .button {
+  width: 100%;
+  background: #fff;
+  color: #3d2478;
+}
+.hero :focus-visible {
+  outline-color: #fff;
+}
+.hero > p:last-child {
+  margin: 20px 0 0;
+}
+.ring {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+}
+.home .card ul {
+  list-style: none;
+  padding: 0;
+}
+.home .card li {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.home .card li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.home .card li:last-child {
+  padding-bottom: 0;
+}
+.home .card li strong {
+  display: block;
+}
+.home .card > p {
+  margin-top: 16px;
+}
+
+/* The privacy policy's tables become a list of blocks on a phone. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+@media (max-width: 559px) {
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    border: 0;
+    padding: 0;
+  }
+  td:first-child:not(:has(strong)) {
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+}
+
+/* Interest list */
+.field {
+  margin-bottom: 16px;
+}
+.field > label:not(.check) {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.hint {
+  color: var(--muted);
+  font-weight: 400;
+}
+input[type='email'] {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid #8a809e;
+  border-radius: 16px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+}
+.check {
+  font-weight: 400;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 48px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+  accent-color: var(--accent-light);
+}
+[aria-invalid='true'],
+input[type='email'][aria-invalid='true'] {
+  border-color: var(--danger);
+  outline: 2px solid var(--danger);
+}
+[aria-invalid='true']:focus-visible {
+  outline: 3px solid var(--text);
+}
+.error {
+  margin: 6px 0 0;
+  color: #ff8a85;
+  font-weight: 600;
+}
+.error:empty {
+  display: none;
+}
+form .button {
+  width: 100%;
+}
+.button:disabled,
+.button[aria-disabled='true'] {
+  background: var(--field);
+  color: var(--muted);
+  cursor: default;
+}
+.notice {
+  margin: 0 0 14px;
+}
+.status,
+noscript p {
+  margin: 14px 0 0;
+}
+.notice,
+.status,
+noscript p {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--field);
+  font-weight: 600;
+}
+.status:empty {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  header nav {
+    width: auto;
+  }
+  header nav a {
+    flex: none;
+    padding: 0 20px;
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .card {
+    padding: 24px;
+  }
+  .hero {
+    padding: 36px 32px;
+  }
+  .hero .button,
+  form .button {
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,52 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Every commit, so a key added and then deleted is still found.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan for secrets
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfLO https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks_8.30.1_linux_x64.tar.gz" | sha256sum -c
+          tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
+          # The site sends these two values to every visitor, so they aren't secrets. Only in this file.
+          cat > rules.toml <<'EOF'
+          [extend]
+          useDefault = true
+          [[allowlists]]
+          condition = "AND"
+          paths = ['''^site\.json$''']
+          regexTarget = "line"
+          regexes = ['''"apiKey": "AIza[0-9A-Za-z_-]{35}"''', '''"recaptchaKey": "6L[0-9A-Za-z_-]{38}"''']
+          EOF
+          ./gitleaks git --redact --no-banner -c rules.toml --ignore-gitleaks-allow \
+            --log-opts="--all --full-history --text --no-textconv --remerge-diff" "$GITHUB_WORKSPACE"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # The database emulator is a Java program.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:rules
+      # Only the packages whose code reaches visitors.
+      - run: npm audit --omit=dev

@@ -1,0 +1,14 @@
+{
+  "appName": "MLE- Expense tracker",
+  "contactEmail": "makelifeeasystudios@gmail.com",
+  "policyUrl": "https://makelifeeasystudios.web.app/privacy",
+  "deletionUrl": "https://makelifeeasystudios.web.app/delete-account",
+  "signUps": "before",
+  "recaptchaKey": "",
+  "firebase": {
+    "apiKey": "",
+    "appId": "",
+    "projectId": "",
+    "databaseURL": ""
+  }
+}
