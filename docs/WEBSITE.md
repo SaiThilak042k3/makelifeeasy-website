@@ -55,7 +55,26 @@ What is left: a person with a real token can use every turn or fill the list to 
 
 Everyone uses their own account with two-step sign-in. Access is removed on the day someone leaves.
 
+## Publishing
+
+`.github/workflows/publish.yml` runs after a merge into `main`:
+
+1. **Build**, without any login: the checks, the database rules tests, and the pages.
+2. **Publish**, with a login of 10 minutes: `.github/publish.mjs` puts the pages online and compares them with the live site. It uses no package and runs none of the website's own code.
+
+- **No key exists.** Google trusts only that workflow file, on `main`, in this repository. A branch or a fork gets no login.
+- **The login can only publish this site.** It can't delete the site, read the sign-ups, change the database rules or reach any other project.
+- **The database, app and keys** a sign-up uses must match the fingerprint in `publish.mjs`.
+- **Only the newest commit of `main` is published,** so starting an old run again can't bring back an old site.
+- **New database rules stop the run.** The owner's side publishes that release by hand, rules and pages together. The next pull request then puts the new fingerprint in `publish.mjs`.
+- **The text pages hold Markdown only,** and link only to the hosts listed in `check.mjs`.
+- **The merge is the last human check.** "Careful" is green only for a pull request that changes nothing but text, colours and the icon. Merge only when it is there and green. If it is red or missing, the owner's side reads the pull request first. The owner's side reads every pull request from `dev` to `main`.
+- **To switch publishing off at once,** the owner runs this in Cloud Shell: `gcloud iam workload-identity-pools providers update-oidc website --location=global --workload-identity-pool=github --project=makelifeeasy-studios --disabled`
+
 ## Releases
 
-| Date | Published by | Commit in `main` | Checked |
-| ---- | ------------ | ---------------- | ------- |
+Later releases are listed on GitHub under Actions, "Publish", and in the Firebase console under Hosting.
+
+| Date             | Published by   | Commit in `main` | Checked                                           |
+| ---------------- | -------------- | ---------------- | ------------------------------------------------- |
+| 26 December 2026 | Owner, by hand | 26d6c10          | Every page and the headers match the tested files |
