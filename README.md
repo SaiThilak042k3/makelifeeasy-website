@@ -20,7 +20,13 @@ The preview at http://localhost:5050 sends the headers from `firebase.json`.
 
 ## Publish
 
-Only the owner, or a person the owner has named, from `main`. GitHub doesn't protect `main` here, so first read everything that changed since the last release (`git diff LAST_RELEASE main`) and run `npm run check` and `npm run test:rules`. Then `npm run bundle` makes `website-publish.zip`. In the website's Firebase project, open Cloud Shell, upload the zip and run, with the project's ID:
+Only the owner, from `main`. GitHub doesn't protect `main` here, so before each release:
+
+1. `git log --first-parent --format='%h %cn %an %s' LAST_RELEASE..origin/main` must show only merges of pull requests by the owner. Undo anything else.
+2. Read everything that changed: `git diff LAST_RELEASE origin/main`.
+3. Run `npm run check` and `npm run test:rules`, then `npm run bundle`, which makes `website-publish.zip`.
+
+In the website's Firebase project, open Cloud Shell, upload the zip and run, with the project's ID:
 
 ```sh
 rm -rf site && unzip website-publish.zip -d site && cd site && firebase deploy --only hosting,database --project PROJECT_ID

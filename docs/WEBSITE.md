@@ -48,13 +48,12 @@ What is left: a person with a real token can use every turn or fill the list to 
 
 ## Who can do what
 
-| Person                            | GitHub                            | Firebase, website project                                                                                  |
-| --------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Owner                             | Owner                             | Owner. The only one who reads the sign-up list                                                             |
-| Team member                       | Write: branches and pull requests | None. The preview runs on their own computer                                                               |
-| Publisher, if the owner names one | Write                             | Firebase Hosting Admin and API Keys Viewer. Not Editor, and nothing for the Realtime Database or App Check |
+| Person      | GitHub                                          | Firebase                                          |
+| ----------- | ----------------------------------------------- | ------------------------------------------------- |
+| Owner       | Everything. The only one who merges into `main` | Everything. Publishes, and reads the sign-up list |
+| Team member | Write: branches and pull requests into `dev`    | None. The preview runs on their own computer      |
 
-A publisher can put any page online without a review, so name one only when it is needed. Everyone uses their own account with two-step sign-in. Remove access on the day someone leaves.
+Everyone uses their own account with two-step sign-in. Access is removed on the day someone leaves.
 
 ## Releases
 

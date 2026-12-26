@@ -3,7 +3,7 @@
 1. Branch from `dev`. One change per branch.
 2. Run `npm run check`. If you changed `database.rules.json`, also run `npm run test:rules` (needs Java 21).
 3. Open a pull request into `dev`, with pictures at 360, 390 and 1280 px wide if a page looks different.
-4. The owner reviews it. Only the owner merges `dev` into `main`, and the site is published from `main`. GitHub's free plan can't enforce this in a private repository, so it is a promise: nobody else pushes to `main` or merges into it.
+4. The owner's side reviews it and merges it into `dev`. Only the owner merges `dev` into `main`, and the site is published from `main`. GitHub's free plan can't enforce this in a private repository, so it is a promise: nobody else pushes to `main` or merges into it.
 
 ## Never
 
