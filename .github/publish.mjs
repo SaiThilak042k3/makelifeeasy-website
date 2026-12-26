@@ -13,6 +13,10 @@ const ACCOUNT = 'website-publisher@makelifeeasy-studios.iam.gserviceaccount.com'
 // sign-up can only go to our database.
 const APPROVED = '39322e8cb197158ee6ea5a99ccd134b6b6d9398d1a7743744e6ee79fc73eb8e7';
 
+// SHA-256 of the database rules that are live. This login can't publish rules, and new pages may
+// need new ones, so a change stops here until the owner's side has published them by hand.
+const LIVE_RULES = 'f6447e559d6b38bc0e6a04a959a77e386f4b6c17cf8ab82db5f3fb2c74ee061f';
+
 const HOSTING = 'https://firebasehosting.googleapis.com/v1beta1';
 const json = async (name) => JSON.parse(await readFile(name, 'utf8'));
 
@@ -72,13 +76,28 @@ export function servingConfig({ cleanUrls, trailingSlash, headers, redirects }) 
   };
 }
 
+const fingerprint = (content) => createHash('sha256').update(content).digest('hex');
+
+/** An old run can be started again, and would put an old site back. */
+async function checkNewest() {
+  const { GITHUB_REPOSITORY, GITHUB_SHA, GH_TOKEN } = process.env;
+  const newest = await call(
+    `https://api.github.com/repos/${GITHUB_REPOSITORY}/git/ref/heads/main`,
+    {
+      headers: { Authorization: `Bearer ${GH_TOKEN}` },
+    },
+  );
+  if (newest.object.sha !== GITHUB_SHA)
+    throw new Error("This isn't the newest commit of main. Only the newest one is published");
+}
+
 export async function publish() {
   const site = await json('site.json');
   const { hosting } = await json('firebase.json');
-  const settings = createHash('sha256')
-    .update(JSON.stringify([site.recaptchaKey, site.firebase]))
-    .digest('hex');
-  if (settings !== APPROVED) throw new Error("site.json: the settings aren't the approved ones");
+  if (fingerprint(JSON.stringify([site.recaptchaKey, site.firebase])) !== APPROVED)
+    throw new Error("site.json: the settings aren't the approved ones");
+  if (fingerprint(await readFile('database.rules.json')) !== LIVE_RULES)
+    throw new Error("The database rules changed. The owner's side publishes this release by hand");
   if (hosting.site !== SITE) throw new Error("firebase.json: site isn't the approved one");
 
   const files = {};
@@ -88,12 +107,13 @@ export async function publish() {
     if (info.isDirectory()) continue;
     if (!info.isFile()) throw new Error(`dist/${name} isn't a normal file`);
     const packed = gzipSync(await readFile(`dist/${name}`), { level: 9 });
-    const hash = createHash('sha256').update(packed).digest('hex');
+    const hash = fingerprint(packed);
     files[`/${name}`] = hash;
     contents.set(hash, packed);
   }
   if (!files['/index.html']) throw new Error('dist holds no home page');
 
+  await checkNewest();
   const auth = await login();
   const version = await post(
     `${HOSTING}/sites/${SITE}/versions`,

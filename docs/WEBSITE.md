@@ -65,7 +65,10 @@ Everyone uses their own account with two-step sign-in. Access is removed on the 
 - **No key exists.** Google trusts only that workflow file, on `main`, in this repository. A branch or a fork gets no login.
 - **The login can only publish this site.** It can't delete the site, read the sign-ups, change the database rules or reach any other project.
 - **The database, app and keys** a sign-up uses must match the fingerprint in `publish.mjs`.
-- **The merge is the last human check.** "Careful" turns red when a pull request touches a file that decides how the site is built, protected or published, or how the form sends. Don't merge it before the owner's side has read those files.
+- **Only the newest commit of `main` is published,** so starting an old run again can't bring back an old site.
+- **New database rules stop the run.** The owner's side publishes that release by hand, rules and pages together. The next pull request then puts the new fingerprint in `publish.mjs`.
+- **The text pages hold Markdown only,** and link only to the hosts listed in `check.mjs`.
+- **The merge is the last human check.** "Careful" is green only for a pull request that changes nothing but text, colours and the icon. Merge only when it is there and green. If it is red or missing, the owner's side reads the pull request first. The owner's side reads every pull request from `dev` to `main`.
 - **To switch publishing off at once,** the owner runs this in Cloud Shell: `gcloud iam workload-identity-pools providers update-oidc website --location=global --workload-identity-pool=github --project=makelifeeasy-studios --disabled`
 
 ## Releases

@@ -1,5 +1,5 @@
-# Turns red when a pull request touches a file that decides how the site is built, protected or
-# published, so that nobody merges it by habit. It runs from main, so a pull request can't change it.
+# Green only when a pull request touches nothing but plain text, colours and the icon. Every other
+# file can decide how the site is built, protected or published, so nobody should merge it by habit. It runs from main, so a pull request can't change it.
 # It never downloads or runs the pull request's code.
 name: Careful
 on:
@@ -21,7 +21,8 @@ jobs:
           files=$(gh api "$PULL/files?per_page=100" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
           # GitHub lists 3,000 files at most, so a longer list could hide one.
           if [ "$total" -ge 3000 ]; then echo "::error::Too many files to check"; exit 1; fi
-          found=$(grep -E '^(\.github/|src/.*\.(js|html)$|content/interested\.md$|[^/]*\.(mjs|js|json)$|\.npmrc$)' <<< "$files" || true)
+          safe='^(content/(home|support)\.md|src/(style\.css|favicon\.svg)|(docs/)?[A-Za-z0-9_-]+\.md)$'
+          found=$(grep -vE "$safe" <<< "$files" || true)
           if [ -n "$found" ]; then
             echo "::error::Don't merge before the owner's side has read these files:"
             printf '%s\n' "$found"
