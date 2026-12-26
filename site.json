@@ -3,12 +3,12 @@
   "contactEmail": "makelifeeasystudios@gmail.com",
   "policyUrl": "https://makelifeeasystudios.web.app/privacy",
   "deletionUrl": "https://makelifeeasystudios.web.app/delete-account",
-  "signUps": "before",
-  "recaptchaKey": "",
+  "signUps": "open",
+  "recaptchaKey": "6LdUKlEuAAAAAHz8Jhq-B63TLEUxEmKSdiP3_llx",
   "firebase": {
-    "apiKey": "",
-    "appId": "",
-    "projectId": "",
-    "databaseURL": ""
+    "apiKey": "AIzaSyAPEapenUDBlYFl8FeF1E-ltuPGULjBHS8",
+    "appId": "1:859689515340:web:68b26e586f3082bec237e9",
+    "projectId": "makelifeeasy-studios",
+    "databaseURL": "https://makelifeeasy-studios-default-rtdb.asia-southeast1.firebasedatabase.app"
   }
 }
