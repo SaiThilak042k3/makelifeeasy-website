@@ -70,7 +70,7 @@ Everyone uses their own account with two-step sign-in. Access is removed on the 
 - **The text pages hold Markdown only,** and link only to the hosts listed in `check.mjs`.
 - **The merge is the last human check.** "Careful" is green only for a pull request that changes nothing but text, colours and the icon. Merge only when it is there and green. If it is red or missing, the owner's side reads the pull request first. The owner's side reads every pull request from `dev` to `main`.
 - **"Careful" needs one GitHub setting.** GitHub blocks its event, `pull_request_target`, in public repositories since 2 December 2026. The owner allows it under Settings, Actions, Policies, for `.github/workflows/careful.yml` and that event only. It is safe because the workflow can only read pull requests, uses no secret, and never downloads or runs their code. Before anyone adds a checkout or a secret to that file, the policy must go.
-- **Don't rely on "Careful" before both tests have run:** green on a pull request that changes only text, red on one that changes a workflow. Until then, ask the owner's side before every merge.
+- **Tested on 26 December 2026:** green on pull request 6 (text only), red on pull request 7 (the workflow itself). After any change to that file or its policy, test both ways again before relying on it.
 - **To switch publishing off at once,** the owner runs this in Cloud Shell: `gcloud iam workload-identity-pools providers update-oidc website --location=global --workload-identity-pool=github --project=makelifeeasy-studios --disabled`. With `--no-disabled` it's on again.
 
 ## Releases

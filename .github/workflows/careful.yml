@@ -1,6 +1,8 @@
 # Green only when a pull request touches nothing but plain text, colours and the icon. Every other
-# file can decide how the site is built, protected or published, so nobody should merge it by habit. It runs from main, so a pull request can't change it.
-# It never downloads or runs the pull request's code.
+# file can decide how the site is built, protected or published, so nobody should merge it by habit.
+# It runs from main, so a pull request can't change it.
+# Never add a checkout, a secret or a write permission here: GitHub allows this event only by a policy
+# (docs/WEBSITE.md), which must be removed first.
 name: Careful
 on:
   pull_request_target:
