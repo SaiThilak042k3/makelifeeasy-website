@@ -36,6 +36,13 @@ const allowed = [
   'http://www.apache.org/licenses/LICENSE-2.0',
 ];
 
+// The only places a page may lead to outside this site, and the only tags it may hold.
+const linkHosts = ['makelifeeasystudios.web.app', 'policies.google.com'];
+const tags = new Set(
+  `!doctype a body button circle code em div footer form h1 h2 h3 head header html img input label
+   li link main meta nav noscript ol p path script section span strong svg title ul`.split(/\s+/),
+);
+
 async function checkFiles(dist, state) {
   const files = new Set(await readdir(dist, { recursive: true }));
   const report = (text) => problems.push(`signUps "${state}": ${text}`);
@@ -76,8 +83,22 @@ async function checkFiles(dist, state) {
       if (!url.startsWith('/') || url.startsWith('//')) report(`${name}: loads ${url}`);
       else if (!target(url)) report(`${name}: missing ${url}`);
     }
+    if (name.endsWith('.html')) {
+      for (const [, tag] of text.matchAll(/<\/?([^\s>/]+)/g))
+        if (!tags.has(tag.toLowerCase())) report(`${name}: holds the tag ${tag}`);
+      if (/http-equiv/i.test(text)) report(`${name}: holds http-equiv`);
+    }
     for (const [, url] of text.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
-      if (url.startsWith('#') || /^(mailto:|https:\/\/)/.test(url)) continue;
+      if (
+        url.startsWith('#') ||
+        /^mailto:([^?]*)(\?subject=[^&]*)?$/.exec(url)?.[1] === site.contactEmail
+      )
+        continue;
+      if (/^https:\/\//.test(url)) {
+        const { host, username } = new URL(url);
+        if (!linkHosts.includes(host) || username) report(`${name}: links to ${host}`);
+        continue;
+      }
       if (!url.startsWith('/') || !target(url)) report(`${name}: broken link ${url}`);
     }
   }

@@ -8,10 +8,19 @@ const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 const read = (path) => readFile(here(path), 'utf8');
 
 export const site = JSON.parse(await read('site.json'));
+/** The text pages hold Markdown only. Raw HTML could send a visitor anywhere, for example with a meta tag. */
+function plain(markdown, name) {
+  marked.walkTokens(marked.lexer(markdown), ({ type, raw }) => {
+    if (type === 'html' || type === 'image')
+      throw new Error(`${name}: HTML and pictures aren't allowed: ${raw.trim().slice(0, 80)}`);
+  });
+  return markdown;
+}
+
 const template = await read('src/template.html');
 
 /** Writes the whole site for these settings into the folder `dist`. */
-export async function buildSite(site, dist) {
+export async function buildSite(site, dist, readContent = (name) => read(`content/${name}`)) {
   // Only these content files are published. claims.md never is.
   const pages = [
     { file: 'index', url: '/', content: 'home' },
@@ -138,7 +147,9 @@ ${open ? '' : `<p class="notice">${message('Closed')}</p>`}
     let body = notFound;
     let title = 'Page not found';
     if (content) {
-      const markdown = fill(await read(`content/${content}.md`), `${content}.md`);
+      const name = `${content}.md`;
+      // Checked after filling in, because that could put two halves of a tag together.
+      const markdown = plain(fill(await readContent(name), name), name);
       title = markdown.match(/^# (.*)$/m)[1];
       const render = { home, interested }[content] ?? article;
       body = render(markdown);

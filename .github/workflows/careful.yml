@@ -1,0 +1,30 @@
+# Green only when a pull request touches nothing but plain text, colours and the icon. Every other
+# file can decide how the site is built, protected or published, so nobody should merge it by habit. It runs from main, so a pull request can't change it.
+# It never downloads or runs the pull request's code.
+name: Careful
+on:
+  pull_request_target:
+    branches: [main, dev]
+permissions:
+  pull-requests: read
+jobs:
+  careful:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look for files the owner's side must read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}
+        run: |
+          total=$(gh api "$PULL" --jq .changed_files)
+          files=$(gh api "$PULL/files?per_page=100" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
+          # GitHub lists 3,000 files at most, so a longer list could hide one.
+          if [ "$total" -ge 3000 ]; then echo "::error::Too many files to check"; exit 1; fi
+          safe='^(content/(home|support)\.md|src/(style\.css|favicon\.svg)|(README|CONTRIBUTING|docs/WEBSITE)\.md)$'
+          found=$(grep -vE "$safe" <<< "$files" || true)
+          if [ -n "$found" ]; then
+            echo "::error::Don't merge before the owner's side has read these files:"
+            printf '%s\n' "$found"
+            exit 1
+          fi

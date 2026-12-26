@@ -1,9 +1,9 @@
 # How we work
 
 1. Branch from `dev`. One change per branch.
-2. Run `npm run check`. If you changed `database.rules.json`, also run `npm run test:rules` (needs Java 21).
+2. Run `npm run check` and `npm test`. If you changed `database.rules.json`, also run `npm run test:rules` (needs Java 21).
 3. Open a pull request into `dev`, with pictures at 360, 390 and 1280 px wide if a page looks different.
-4. The owner's side reviews it, and the owner merges it. GitHub lets nobody else change `dev` or `main`. The site is published from `main`.
+4. The owner's side reviews it, and the owner merges it. GitHub lets nobody else change `dev` or `main`. A merge into `main` puts the site online at once. "Careful" is red for every pull request that changes more than text, colours or the icon. That is no mistake of yours: the owner's side reads those first.
 
 This repository is public. Everything you write here, in a commit, a pull request or a comment, can be read by anyone, for good.
 
