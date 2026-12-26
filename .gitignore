@@ -1,0 +1,9 @@
+node_modules/
+dist/
+website-publish.zip
+*.log
+.firebase/
+.env*
+# Lists exported from the database hold people's email addresses.
+*export*.json
+signups*.json

@@ -1,0 +1,36 @@
+{
+  // The website's sign-up list (docs/WEBSITE.md). Nobody reads, changes or deletes anything here
+  // except the project's owner in the Firebase console. A priority is a hidden extra value that any
+  // record can carry, so every rule refuses one. Test: "npm run test:rules" in website/.
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    // One new sign-up in one request, together with the gate below.
+    "signups": {
+      "$id": {
+        // "open" is the switch. Only the owner can set it, in the console: true lets people sign up.
+        ".write": "root.child('open').val() === true && !data.exists() && $id.matches(/^[0-9A-Za-z]{20}$/) && newData.hasChildren(['email', 'test', 'consent', 'at']) && newData.parent().parent().child('gate/last').val() === $id && newData.parent().parent().child('gate/at').val() === now && newData.getPriority() === null",
+        "email": {
+          // The same test as in src/form.js. It starts with a letter or digit, so a spreadsheet can't read it as a formula.
+          ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 254 && newData.val().matches(/^[a-z0-9][a-z0-9._%+'-]*@([a-z0-9]([a-z0-9-]*[a-z0-9])?[.])+[a-z]{2,}$/) && newData.getPriority() === null"
+        },
+        "test": { ".validate": "newData.isBoolean() && newData.getPriority() === null" },
+        "consent": { ".validate": "newData.val() === true && newData.getPriority() === null" },
+        "at": { ".validate": "newData.val() === now && newData.getPriority() === null" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    // Every sign-up must name itself here, and only one ID fits, so one request adds one sign-up.
+    // The count is tested in ".write", because ".validate" is skipped for a value that isn't sent.
+    // The gate opens once in 2 seconds, and shuts for good at 1,000 until the owner deletes "gate".
+    "gate": {
+      ".write": "root.child('open').val() === true && newData.hasChildren(['last', 'at', 'count']) && newData.child('last').isString() && !root.child('signups').child(newData.child('last').val()).exists() && newData.parent().child('signups').child(newData.child('last').val()).exists() && (!data.exists() || data.child('at').val() + 2000 <= now) && newData.child('count').val() === (data.exists() ? data.child('count').val() + 1 : 1) && newData.child('count').val() <= 1000 && newData.getPriority() === null",
+      "last": { ".validate": "newData.isString() && newData.getPriority() === null" },
+      "at": { ".validate": "newData.val() === now && newData.getPriority() === null" },
+      "count": { ".validate": "newData.isNumber() && newData.getPriority() === null" },
+      "$other": { ".validate": false }
+    }
+  }
+}
