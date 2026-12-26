@@ -69,13 +69,16 @@ Everyone uses their own account with two-step sign-in. Access is removed on the 
 - **New database rules stop the run.** The owner's side publishes that release by hand, rules and pages together. The next pull request then puts the new fingerprint in `publish.mjs`.
 - **The text pages hold Markdown only,** and link only to the hosts listed in `check.mjs`.
 - **The merge is the last human check.** "Careful" is green only for a pull request that changes nothing but text, colours and the icon. Merge only when it is there and green. If it is red or missing, the owner's side reads the pull request first. The owner's side reads every pull request from `dev` to `main`.
+- **"Careful" needs one GitHub setting.** GitHub blocks its event, `pull_request_target`, in public repositories since 2 December 2026. The owner allows it under Settings, Actions, Policies, for `.github/workflows/careful.yml` and that event only. It is safe because the workflow can only read pull requests, uses no secret, and never downloads or runs their code. Before anyone adds a checkout or a secret to that file, the policy must go.
+- **Don't rely on "Careful" before both tests have run:** green on a pull request that changes only text, red on one that changes a workflow. Until then, ask the owner's side before every merge.
 - **To switch publishing off at once,** the owner runs this in Cloud Shell: `gcloud iam workload-identity-pools providers update-oidc website --location=global --workload-identity-pool=github --project=makelifeeasy-studios --disabled`. With `--no-disabled` it's on again.
 
 ## Releases
 
 Later releases are listed on GitHub under Actions, "Publish", and in the Firebase console under Hosting.
 
-| Date             | Published by   | Commit in `main` | Checked                                           |
-| ---------------- | -------------- | ---------------- | ------------------------------------------------- |
-| 26 December 2026 | Owner, by hand | 26d6c10          | Every page and the headers match the tested files |
-| 26 December 2026 | By itself      | b6f04a4          | Every page matches the tested files               |
+| Date             | Published by   | Commit in `main` | Checked                                                                       |
+| ---------------- | -------------- | ---------------- | ----------------------------------------------------------------------------- |
+| 26 December 2026 | Owner, by hand | 26d6c10          | Every page and the headers match the tested files                             |
+| 26 December 2026 | By itself      | b6f04a4          | Every page matches the tested files                                           |
+| 26 December 2026 | By itself      | 3606e25          | The app's new name. Every page matches. Refused first, to test the off switch |
