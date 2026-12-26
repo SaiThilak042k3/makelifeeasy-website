@@ -21,7 +21,7 @@ jobs:
           files=$(gh api "$PULL/files?per_page=100" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
           # GitHub lists 3,000 files at most, so a longer list could hide one.
           if [ "$total" -ge 3000 ]; then echo "::error::Too many files to check"; exit 1; fi
-          safe='^(content/(home|support)\.md|src/(style\.css|favicon\.svg)|(docs/)?[A-Za-z0-9_-]+\.md)$'
+          safe='^(content/(home|support)\.md|src/(style\.css|favicon\.svg)|(README|CONTRIBUTING|docs/WEBSITE)\.md)$'
           found=$(grep -vE "$safe" <<< "$files" || true)
           if [ -n "$found" ]; then
             echo "::error::Don't merge before the owner's side has read these files:"
