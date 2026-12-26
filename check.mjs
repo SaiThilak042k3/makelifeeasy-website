@@ -110,6 +110,19 @@ for (const key of ['policyUrl', 'deletionUrl']) {
 }
 
 const config = JSON.parse(await read('firebase.json'));
+// A deploy hook would run on the computer of the person who publishes, with their sign-in.
+const deployFields = {
+  hosting: ['site', 'public', 'cleanUrls', 'trailingSlash', 'ignore', 'headers', 'redirects'],
+  database: ['rules'],
+  emulators: ['database', 'ui'],
+};
+for (const [part, value] of Object.entries(config)) {
+  const fields = Array.isArray(value) ? ['a list'] : Object.keys(value);
+  const unknown = fields.filter((field) => !deployFields[part]?.includes(field));
+  if (!deployFields[part] || unknown.length)
+    problems.push(`firebase.json: "${part}" may not hold ${unknown.join(', ') || 'anything'}`);
+}
+
 const policies = config.hosting.headers.flatMap(({ source, headers }) =>
   headers
     .filter(({ key }) => key.toLowerCase() === 'content-security-policy')

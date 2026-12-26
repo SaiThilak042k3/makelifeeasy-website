@@ -10,7 +10,6 @@
     "preview": "node build.mjs && node preview.mjs",
     "check": "prettier --check . && eslint . && node check.mjs",
     "format": "prettier --write .",
-    "bundle": "node bundle.mjs",
     "test:rules": "firebase emulators:exec --project demo-expense-tracker --only database \"node --test rules-test.mjs\""
   },
   "dependencies": {

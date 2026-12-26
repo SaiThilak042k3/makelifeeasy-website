@@ -20,19 +20,9 @@ The preview at http://localhost:5050 sends the headers from `firebase.json`.
 
 ## Publish
 
-Only the owner, from `main`. GitHub doesn't protect `main` here, so before each release:
+Only the owner publishes, from `main`. The owner's side checks and packs each release with its own script, kept outside this repository. It refuses a commit in `main` that the owner didn't merge through a pull request, another database or key than the approved ones, and any command in `firebase.json`.
 
-1. `git log --first-parent --format='%h %cn %an %s' LAST_RELEASE..origin/main` must show only merges of pull requests by the owner. Undo anything else.
-2. Read everything that changed: `git diff LAST_RELEASE origin/main`.
-3. Run `npm run check` and `npm run test:rules`, then `npm run bundle`, which makes `website-publish.zip`.
-
-In the website's Firebase project, open Cloud Shell, upload the zip and run, with the project's ID:
-
-```sh
-rm -rf site && unzip website-publish.zip -d site && cd site && firebase deploy --only hosting,database --project PROJECT_ID
-```
-
-To undo a release, use "Rollback" in the Firebase console under Hosting.
+To undo a release, use "Rollback" in the Firebase console under Hosting. That brings back the pages, but not the database rules: publish the older `database.rules.json` too if it changed.
 
 ## Sign-ups
 

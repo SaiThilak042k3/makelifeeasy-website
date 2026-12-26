@@ -45,7 +45,6 @@
         ]
       }
     ],
-    "predeploy": ["npm run check"],
     "redirects": [
       {
         "source": "/privacy",
