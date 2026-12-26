@@ -20,9 +20,11 @@ The preview at http://localhost:5050 sends the headers from `firebase.json`.
 
 ## Publish
 
-Only the owner publishes, from `main`. The owner's side checks and packs each release with its own script, kept outside this repository. It refuses a commit in `main` that the owner didn't merge through a pull request, another database or key than the approved ones, and any command in `firebase.json`.
+A merge into `main` publishes the site within a few minutes. Only the owner can merge. See the run under Actions, "Publish". If it is red, visitors still have the old site, unless the last step says that the live page doesn't match.
 
-To undo a release, use "Rollback" in the Firebase console under Hosting. That brings back the pages, but not the database rules: publish the older `database.rules.json` too if it changed.
+**To undo a release:** use "Rollback" in the website's Firebase console under Hosting. Then undo the change in `main` too, or the next merge brings it back.
+
+**New database rules aren't published automatically.** The run stops, and the owner's side publishes that release by hand. Rollback doesn't bring back old rules either.
 
 ## Sign-ups
 

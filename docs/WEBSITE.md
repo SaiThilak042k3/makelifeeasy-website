@@ -55,7 +55,23 @@ What is left: a person with a real token can use every turn or fill the list to 
 
 Everyone uses their own account with two-step sign-in. Access is removed on the day someone leaves.
 
+## Publishing
+
+`.github/workflows/publish.yml` runs after a merge into `main`:
+
+1. **Build**, without any login: the checks, the database rules tests, and the pages.
+2. **Publish**, with a login of 10 minutes: `.github/publish.mjs` puts the pages online and compares them with the live site. It uses no package and runs none of the website's own code.
+
+- **No key exists.** Google trusts only that workflow file, on `main`, in this repository. A branch or a fork gets no login.
+- **The login can only publish this site.** It can't delete the site, read the sign-ups, change the database rules or reach any other project.
+- **The database, app and keys** a sign-up uses must match the fingerprint in `publish.mjs`.
+- **The merge is the last human check.** "Careful" turns red when a pull request touches a file that decides how the site is built, protected or published, or how the form sends. Don't merge it before the owner's side has read those files.
+- **To switch publishing off at once,** the owner runs this in Cloud Shell: `gcloud iam workload-identity-pools providers update-oidc website --location=global --workload-identity-pool=github --project=makelifeeasy-studios --disabled`
+
 ## Releases
 
-| Date | Published by | Commit in `main` | Checked |
-| ---- | ------------ | ---------------- | ------- |
+Later releases are listed on GitHub under Actions, "Publish", and in the Firebase console under Hosting.
+
+| Date             | Published by   | Commit in `main` | Checked                                           |
+| ---------------- | -------------- | ---------------- | ------------------------------------------------- |
+| 26 December 2026 | Owner, by hand | 26d6c10          | Every page and the headers match the tested files |
