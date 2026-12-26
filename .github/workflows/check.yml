@@ -1,6 +1,5 @@
 name: Check
 on:
-  # Only pull requests: private repositories of one account share 2,000 free minutes a month.
   pull_request:
 permissions:
   contents: read

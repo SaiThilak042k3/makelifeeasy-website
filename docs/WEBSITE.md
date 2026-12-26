@@ -48,10 +48,10 @@ What is left: a person with a real token can use every turn or fill the list to 
 
 ## Who can do what
 
-| Person      | GitHub                                          | Firebase                                          |
-| ----------- | ----------------------------------------------- | ------------------------------------------------- |
-| Owner       | Everything. The only one who merges into `main` | Everything. Publishes, and reads the sign-up list |
-| Team member | Write: branches and pull requests into `dev`    | None. The preview runs on their own computer      |
+| Person      | GitHub                                                       | Firebase                                          |
+| ----------- | ------------------------------------------------------------ | ------------------------------------------------- |
+| Owner       | Everything. The only one who can merge, into `dev` or `main` | Everything. Publishes, and reads the sign-up list |
+| Team member | Write: branches and pull requests into `dev`                 | None. The preview runs on their own computer      |
 
 Everyone uses their own account with two-step sign-in. Access is removed on the day someone leaves.
 
