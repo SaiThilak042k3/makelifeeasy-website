@@ -8,7 +8,7 @@
 
 ## What it does
 
-- **All your accounts in one place.** Add your bank accounts and credit cards, and see each balance and what you owe on each card.
+- **All your accounts in one place.** Add your bank accounts, credit cards and cash, and see each balance and what you owe on each card.
 - **See where it went.** A pie chart splits your spending by category, for a day, a month, a quarter or any dates you choose.
 - **Categories that fit you.** Hide the ready-made ones you don't use. Add your own with a name, icon and colour, and delete them when you like.
 - **Quick to type.** As you write a note, it shows your own similar notes to pick from.
