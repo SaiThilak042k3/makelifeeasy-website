@@ -30,7 +30,7 @@ Open the **More** tab and tap **Appearance**. Pick Purple or Mono, then light or
 
 ### How do I change the categories?
 
-Open the **More** tab and tap **Categories**. There you can add your own and change their order. Tap a category to edit it. You can hide a ready-made one and show it again later. You can delete one you added, and its old entries keep the name.
+Open the **More** tab and tap **Categories**. There you can add your own and change their order. Tap the pencil beside a category to edit it. You can hide a ready-made one and show it again later. You can delete one you added, and its old entries keep the name.
 
 ### How do I find an entry?
 
