@@ -13,17 +13,23 @@ Every page meets WCAG 2.2 level AA, doesn't scroll sideways at 360 px, and has n
 
 Claim nothing about the app that isn't here. Ask the owner before adding a claim.
 
-- An expense tracker for Android, in testing and not on Google Play yet. An iPhone version is a plan, not a promise.
+- MLE: Expense Tracker, for Android and iPhone, in testing and not in the app stores yet. No launch date.
 - Bank accounts and credit cards, with balances and card dues. A pie chart by category, for a day, a month, a quarter or your own dates.
-- Ready-made categories, and own ones with a name, icon and colour. Search, and copying entries as CSV. Seven themes.
-- Sign-in with Google.
+- Ready-made categories, which can be hidden, and own ones with a name, icon and colour, which can be deleted.
+- Similar notes while typing, search, export as a CSV file, app lock, a tutorial, and inviting a friend by email.
+- Budgets are "coming soon", never more.
+- Two themes, Purple and Mono, each light and dark.
+- Sign-in with Google, with Apple on an iPhone, or with an email address and password set up by an emailed code.
+- Works without internet after sign-in. Records are kept with the account and are there on every phone signed in to it. Don't use the word "sync".
 - It never connects to a bank, moves money, or asks for a bank password, UPI PIN, OTP or full card number. No ads, and no selling data.
 
-The app name is temporary. The launch is in India only. The publisher is "Make Life Easy Studios". Don't publish a person's name.
+The launch is in India only. The publisher is "Make Life Easy Studios". Don't publish a person's name.
 
 ## Look
 
-The app's own Purple theme. The colours, sizes and corners are at the top of `src/style.css`. Fonts are Fraunces for headings and Figtree for the rest, served from our own site. Pictures of the app come from the owner, with made-up data.
+The app's own Purple look, light by default and dark when the visitor's device asks for it. The colours are at the top of `src/style.css`. Fonts are Fraunces for headings and Figtree for the rest, served from our own site. Pictures of the app come from the owner, with made-up data, and show no real bank or brand.
+
+A shared link shows `src/link-preview.png` (1200 by 630).
 
 ## Sign-up list
 
