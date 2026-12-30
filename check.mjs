@@ -87,6 +87,9 @@ async function checkFiles(dist, state) {
       for (const [, tag] of text.matchAll(/<\/?([^\s>/]+)/g))
         if (!tags.has(tag.toLowerCase())) report(`${name}: holds the tag ${tag}`);
       if (/http-equiv/i.test(text)) report(`${name}: holds http-equiv`);
+      const image = /property="og:image" content="([^"]*)"/.exec(text)?.[1];
+      if (!image?.startsWith(`${site.url}/`) || !target(image.slice(site.url.length)))
+        report(`${name}: the link preview picture is missing`);
     }
     for (const [, url] of text.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
       if (

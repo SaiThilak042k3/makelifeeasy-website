@@ -160,6 +160,8 @@ ${open ? '' : `<p class="notice">${message('Closed')}</p>`}
       script: content === 'interested' ? '<script src="/form.js" defer></script>' : '',
       page: content === 'home' ? 'home' : 'page',
       appName: escape(site.appName),
+      url: escape(`${site.url}${url ?? '/'}`),
+      image: escape(`${site.url}/link-preview.png`),
       contactEmail: escape(site.contactEmail),
       nav: links(headerLinks, url),
       footer: links(footerLinks, url),
@@ -169,7 +171,7 @@ ${open ? '' : `<p class="notice">${message('Closed')}</p>`}
     await writeFile(`${dist}/${file}.html`, html);
   }
 
-  for (const name of ['style.css', 'favicon.svg']) {
+  for (const name of ['style.css', 'favicon.svg', 'link-preview.png']) {
     await cp(here(`src/${name}`), `${dist}/${name}`);
   }
   await build({
